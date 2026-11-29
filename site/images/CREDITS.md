@@ -7,10 +7,10 @@ Replace them with real Sling team photos once a shoot is done.
 | File | Unsplash photo ID |
 | --- | --- |
 | hero-team.webp | photo-1531482615713-2afd69097998 |
-| people-portrait.webp | photo-1573497161161-c3e73707e25c |
-| service-finance.webp | photo-1551836022-d5d88e9218df |
-| service-operations.webp | photo-1552581234-26160f608093 |
-| service-cx.webp | photo-1522202176988-66273c2fd55f |
-| how-celebrate.webp | photo-1600880292203-757bb62b4baf |
-| about-team.webp | photo-1531545514256-b1400bc00f31 |
-| careers-portrait.webp | photo-1531123897727-8f129e1688ce |
+| people-remote.webp | photo-1616587894289-86480e533129 |
+| service-finance.webp | photo-1580894908361-967195033215 |
+| service-operations.webp | photo-1629904853716-f0bc54eea481 |
+| service-cx.webp | photo-1598257006458-087169a1f08d |
+| how-video-call.webp | photo-1612831455359-970e23a1e4e9 |
+| about-remote.webp | photo-1611095973763-414019e72400 |
+| careers-laptop.webp | photo-1573166953836-06864dc70a21 |

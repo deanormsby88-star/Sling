@@ -18,7 +18,8 @@ Every "Book a call", "Ask for a quote" and "Email your CV" button opens an email
 - Service lists on the home page: confirm the roles Sling can actually staff today in finance, operations and customer experience.
 - Cost claim: the site says "a fraction of the cost" with no number. Add a figure only once it is backed by real client pricing (no deck benchmarks).
 - "First shortlist within 30 days" in the FAQ is a target: confirm it.
-- Statistics: BPESA (115,000 jobs, 76.5%) checked against the source.
+- Statistics: BPESA (115,000 jobs) checked against the source. The 76.5% US/UK figure was removed with the other client-country references.
+- Geography: client countries are no longer named. South Africa and the Johannesburg office are still mentioned, since that is where the teams are; decide whether to keep them.
 - FAQ answers on `how-it-works.html` are drafts: free replacement, backup power and internet, data protection and the notice period must match what Sling actually offers.
 - Careers copy on pay and benefits.
 - Privacy notice needs a lawyer's review. Add a PAIA manual page when it is ready.
