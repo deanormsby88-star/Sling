@@ -158,6 +158,23 @@ details.grown .src{font-size:14px;color:var(--muted);max-width:75ch}
 .shelf-row .lab .ce{font-family:var(--emoji)}
 .shelf .food{min-height:96px;width:118px}
 .shelf .food .fe{font-size:38px}
+.food small.used{font-size:11px;font-weight:800;border-radius:999px;padding:1px 7px;margin-top:2px;color:var(--muted)}
+.food small.used.on{background:var(--ink);color:var(--paper)}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px;max-height:210px;overflow-y:auto;padding:4px}
+.pics button{font-family:var(--emoji);font-size:26px;height:46px;border:2px solid var(--ink);border-radius:12px;background:var(--soft)}
+.pics button[aria-pressed="true"]{background:var(--sun);outline:3px solid var(--ink);outline-offset:1px}
+select.name-in{font-size:18px;height:52px}
+.mlist{list-style:none;margin:0;padding:8px 16px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:4px 20px}
+.mlist li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:2px dashed var(--soft)}
+.mlist li.off .fe,.mlist li.off .nm{opacity:.5}
+.mlist .fe{font-family:var(--emoji);font-size:28px;width:36px;text-align:center}
+.mlist .nm{flex:1;min-width:0;font-weight:800;display:flex;flex-direction:column}
+.mlist .nm small{font-size:12px;color:var(--muted)}
+.usage{display:flex;flex-direction:column;gap:12px}
+.use-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.use-list li{display:flex;align-items:center;gap:8px;font-weight:800;background:var(--soft);border:2px solid var(--ink);border-radius:var(--r-sm);padding:6px 10px}
+.use-list .fe{font-family:var(--emoji);font-size:24px}
+.use-list b{margin-left:auto;font-family:var(--font-display);font-size:20px}
 .daypick{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .daypick strong{font-family:var(--font-display);font-size:22px;font-weight:600}
 .done{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
@@ -225,8 +242,10 @@ const CUSTOM_E='✨';
 function rebuildItems(){
   ITEM={};
   GROUPS.forEach(g=>{
-    const mine=(S.custom||[]).filter(c=>c&&c.g===g.id).map(c=>({id:c.id,name:String(c.name).slice(0,24),e:CUSTOM_E,hint:'',g:g.id,custom:true}));
-    g.all=g.items.concat(mine); g.all.forEach(it=>ITEM[it.id]=it);
+    const mine=(S.custom||[]).filter(c=>c&&c.g===g.id).map(c=>({id:c.id,name:String(c.name).slice(0,24),e:c.e||CUSTOM_E,hint:'',g:g.id,custom:true,by:c.by||'blake'}));
+    const hid=S.hidden||[];
+    g.every=g.items.concat(mine); g.every.forEach(it=>ITEM[it.id]=it);
+    g.all=g.every.filter(it=>!hid.includes(it.id));
   });
 }
 
@@ -274,7 +293,7 @@ function lum(hex){const n=parseInt(hex.slice(1),16); return (0.299*(n>>16)+0.587
 const LS='blake-lunchbox-v1';
 function fresh(){return {v:1, updatedAt:0, stars:0, sound:true,
   profile:{name:'Blake', shape:'classic', color:'#FF85BE', pattern:'dots', stickers:[{e:'🌈',x:24,y:72,r:-12,s:1},{e:'⭐',x:79,y:34,r:12,s:.8}]},
-  custom:[], week:null, deco:{paper:'#FFFFFF', border:'rainbow', title:"Blake's Shopping List", stickers:[{e:'🍓',x:86,y:7,r:14,s:.9}]}, lunches:{}};}
+  custom:[], hidden:[], week:null, deco:{paper:'#FFFFFF', border:'rainbow', title:"Blake's Shopping List", stickers:[{e:'🍓',x:86,y:7,r:14,s:.9}]}, lunches:{}};}
 let S = fresh();
 try{ const raw=localStorage.getItem(LS); if(raw){ S=Object.assign(fresh(), JSON.parse(raw)); } }catch(e){}
 rebuildItems();
@@ -385,6 +404,7 @@ let packDay = null;
 let confirmReset = false;
 let pdfFallback = null;
 let otherOpen = null;
+let grownOK = false, gateQ = null, newPic = '✨', newGroup = 'fruit';
 
 function render(){
   $('#starCount').textContent = S.stars;
@@ -394,6 +414,7 @@ function render(){
   if(route==='box') v.innerHTML=viewBox();
   else if(route==='shop') v.innerHTML=viewShop();
   else if(route==='pack') v.innerHTML=viewPack();
+  else if(route==='foods') v.innerHTML=viewFoods();
   else v.innerHTML=viewHome();
   afterRender();
 }
@@ -429,6 +450,7 @@ function viewHome(){
     </ul>
     <p class="src">Based on your nutrition research: South African Food-Based Dietary Guidelines (ages 5+); WHO guideline on free sugars and dental caries; UNICEF South Africa guidance on fussy eating; DRI reference intakes for ages 4 to 8.</p>
     <div class="row" style="margin:12px 0 14px">
+      <button class="btn small hot" data-go="foods">Manage foods</button>
       <button class="btn small" data-act="sound">${S.sound?'Sound: on':'Sound: off'}</button>
       ${confirmReset ? `<span class="confirm">Start again? This clears the lunch box, list and stars. <button class="btn small red" data-act="reset-yes">Yes, clear it</button><button class="btn small" data-act="reset-no">Keep it</button></span>` : `<button class="btn small" data-act="reset">Start again</button>`}
     </div>
@@ -470,8 +492,8 @@ function viewShop(){
   <p class="lead">Fill every food group's bubble. Tap a food to put it in the trolley, tap again to take it out.</p>
   <div class="groups">${GROUPS.map(g=>{const n=groupCount(g.id); const ok=n>=g.min&&n<=g.max; return `
     <section class="group"><div class="group-head" style="background:${g.col}"><span class="gi" aria-hidden="true">${g.e}</span><div><h2>${g.name}</h2><p>${esc(g.blurb)}</p></div><span class="need${ok?' ok':''}">${g.min===g.max?g.min:g.min+' to '+g.max} · ${needText(g,n)}</span></div>
-    <div class="items">${g.all.map(it=>{const b=`<button class="food" data-act="pick" data-id="${it.id}" style="--gc:${g.col}" aria-pressed="${w.items.includes(it.id)}"><span class="fe" aria-hidden="true">${it.e}</span>${esc(it.name)}${it.hint?`<small>${esc(it.hint)}</small>`:''}${it.custom?'<small>my own</small>':''}</button>`;
-      return it.custom?`<div class="food-wrap">${b}<button class="rm" data-act="other-rm" data-id="${it.id}" aria-label="Remove ${esc(it.name)}">×</button></div>`:b;}).join('')}
+    <div class="items">${g.all.map(it=>{const b=`<button class="food" data-act="pick" data-id="${it.id}" style="--gc:${g.col}" aria-pressed="${w.items.includes(it.id)}"><span class="fe" aria-hidden="true">${it.e}</span>${esc(it.name)}${it.hint?`<small>${esc(it.hint)}</small>`:''}${it.custom&&it.by!=='parent'?'<small>my own</small>':''}</button>`;
+      return it.custom&&it.by!=='parent'?`<div class="food-wrap">${b}<button class="rm" data-act="other-rm" data-id="${it.id}" aria-label="Remove ${esc(it.name)}">×</button></div>`:b;}).join('')}
       ${otherOpen===g.id?`<div class="other-form"><label for="otherIn">New ${esc(g.name.toLowerCase())} food</label><div class="row"><input id="otherIn" class="name-in" maxlength="24" autocomplete="off" placeholder="Type it here"><button class="btn small go" data-act="other-add" data-g="${g.id}">Add it</button><button class="btn small" data-act="other-cancel">Cancel</button></div></div>`
         :`<button class="food other" data-act="other" data-g="${g.id}"><span class="fe" aria-hidden="true">＋</span>Other<small>add your own</small></button>`}</div></section>`;}).join('')}
   </div>
@@ -588,6 +610,19 @@ async function makePdf(btn){
 
 /* packing */
 function lunchFor(k){ return S.lunches[k] || {items:[], packed:false}; }
+function weekUsage(k){
+  const mon=mondayOf(fromKey(k)); const keys=[0,1,2,3,4,5,6].map(i=>keyOf(addDays(mon,i))); const n={};
+  keys.forEach(x=>{ const L=S.lunches[x]; if(L) L.items.forEach(id=>{ if(ITEM[id]) n[id]=(n[id]||0)+1; }); });
+  return n;
+}
+function usageHTML(k){
+  const n=weekUsage(k); const ids=Object.keys(n).sort((a,b)=>n[b]-n[a]||ITEM[a].name.localeCompare(ITEM[b].name));
+  const mon=mondayOf(fromKey(k)); const days=[0,1,2,3,4].map(i=>addDays(mon,i));
+  const packed=days.filter(d=>{const L=S.lunches[keyOf(d)]; return L&&L.packed;}).length;
+  return `<section class="panel usage"><div class="row" style="justify-content:space-between"><h2 style="font-size:24px">Used this week</h2><span class="chip">${packed} of 5 lunches packed</span></div>
+    ${ids.length?`<ul class="use-list">${ids.map(id=>`<li><span class="fe" aria-hidden="true">${ITEM[id].e}</span><span>${esc(ITEM[id].name)}</span><b>${n[id]}×</b></li>`).join('')}</ul>`:'<p class="muted" style="margin:0;font-weight:700">Nothing packed yet this week.</p>'}
+    <p class="muted" style="margin:0;font-size:14px;font-weight:700">Counts every lunch box from ${short(mon)} to ${short(addDays(mon,6))}, including this one.</p></section>`;
+}
 function treatUsed(k){ const mon=keyOf(mondayOf(fromKey(k))), sun=keyOf(addDays(mondayOf(fromKey(k)),6));
   return Object.keys(S.lunches).some(x=>x!==k && x>=mon && x<=sun && S.lunches[x].items.some(id=>ITEM[id]&&ITEM[id].g==='treat')); }
 function lunchReady(L){ return LUNCH.every(r=>{const n=L.items.filter(id=>ITEM[id]&&ITEM[id].g===r.g).length; return n>=r.min&&n<=r.max;}); }
@@ -616,15 +651,16 @@ function viewPack(){
           <li><span class="fe" aria-hidden="true">💧</span>Water bottle<span class="g">Drink</span></li></ul>
         <div class="row"><button class="btn" data-act="unpack">Change it</button><button class="btn go" data-go="">Done</button></div>
       </div>
-    </section>`;
+    </section>${usageHTML(k)}`;
   }
   const tUsed=treatUsed(k);
   const wells=LUNCH.map(r=>{const g=G[r.g]; const its=L.items.map(id=>ITEM[id]).filter(it=>it&&it.g===r.g); const full=its.length>=r.min && (r.min>0||its.length>0);
     const need = r.min===0 ? (r.g==='veg'?'Bonus ★':'Optional') : (its.length>=r.min?'✓':(r.max>1?'1 or 2':'Need 1'));
     return `<div class="well${full?' full':''}" style="background:${shade(g.col,.72)}"><h3>${r.label}<span>${need}</span></h3><div class="in">${its.length?its.map(it=>`<button data-act="unpick" data-id="${it.id}" aria-label="Take out ${esc(it.name)}" class="pop"><span class="fe" aria-hidden="true">${it.e}</span>${esc(it.name)}</button>`).join(''):`<span class="empty">${r.g==='veg'?'A tiny try-it bite':r.g==='treat'?(tUsed?'Treat used this week':'One a week'):'Empty'}</span>`}</div></div>`;}).join('');
+  const use=weekUsage(k);
   const shelf=GROUPS.map(g=>{const its=S.week.items.map(id=>ITEM[id]).filter(it=>it&&it.g===g.id); if(!its.length) return '';
     return `<div class="shelf-row"><span class="lab"><span class="ce" aria-hidden="true">${g.e}</span>${g.name}</span>${its.map(it=>{const inBox=L.items.includes(it.id); const dis=g.id==='treat'&&tUsed&&!inBox;
-      return `<button class="food" data-act="${inBox?'unpick':'add'}" data-id="${it.id}" style="--gc:${g.col}" aria-pressed="${inBox}" ${dis?'disabled':''}><span class="fe" aria-hidden="true">${it.e}</span>${esc(it.name)}</button>`;}).join('')}</div>`;}).join('');
+      return `<button class="food" data-act="${inBox?'unpick':'add'}" data-id="${it.id}" style="--gc:${g.col}" aria-pressed="${inBox}" ${dis?'disabled':''}><span class="fe" aria-hidden="true">${it.e}</span>${esc(it.name)}<small class="used${use[it.id]?' on':''}">${use[it.id]?'used '+use[it.id]+'×':'not used yet'}</small></button>`;}).join('')}</div>`;}).join('');
   const ready=lunchReady(L);
   return `<div class="title-row"><h1>Pack my lunch</h1></div>${dayRow}
   <p class="lead">Tap foods from your shopping to put them in the lunch box. Fill every space that says "Need".</p>
@@ -633,11 +669,44 @@ function viewPack(){
     <div class="bottle">${bottleSVG()}<span>Water is the best drink</span></div>
   </section>
   <section class="panel shelf"><h2 style="font-size:24px">From my shopping</h2>${shelf}</section>
+  ${usageHTML(k)}
   <div class="dock"><div class="panel">
     <span class="toast ${msg.bad?'bad':''}" id="toast" style="flex:1">${esc(msg.text || (ready? (mainName(L)? mainName(L)+'. Yum! Ready to close the lid.':'Ready to close the lid.') : 'Keep packing.'))}</span>
     <button class="btn go" data-act="close-lid" ${ready?'':'disabled'}>Close the lid</button>
   </div></div>`;
 }
+
+/* ---------- manage foods (grown-ups) ---------- */
+const PICS='🍎 🍐 🍊 🍋 🍌 🍉 🍇 🍓 🫐 🍈 🍒 🍑 🥭 🍍 🥥 🥝 🍅 🥑 🥦 🥬 🥒 🫑 🌽 🥕 🫛 🥔 🍠 🍄 🥐 🥯 🍞 🥖 🥨 🫓 🌯 🥪 🧀 🥚 🍳 🥞 🥓 🥩 🍗 🍖 🌭 🍔 🍟 🍕 🌮 🍝 🍜 🍚 🍘 🥟 🍤 🐟 🦐 🥛 🧃 🧋 🥤 🍦 🍨 🍪 🍫 🍬 🍭 🧁 🍰 🥜 🫘 🌾 ✨'.split(' ');
+function viewFoods(){
+  if(!grownOK){
+    if(!gateQ){ const a=6+Math.floor(Math.random()*4), b=6+Math.floor(Math.random()*4); gateQ={a,b}; }
+    return `<div class="title-row"><h1>Manage foods</h1></div>
+    <div class="panel" style="display:flex;flex-direction:column;gap:12px;align-items:flex-start;max-width:520px">
+      <p class="lead">This part is for grown-ups.</p>
+      <label for="gateIn" style="font-weight:800;font-size:20px">What is ${gateQ.a} × ${gateQ.b}?</label>
+      <div class="row"><input id="gateIn" class="name-in" inputmode="numeric" autocomplete="off" style="max-width:140px"><button class="btn go" data-act="gate">Go in</button><button class="btn" data-go="">Back</button></div>
+      <span class="toast ${msg.bad?'bad':''}" id="toast">${esc(msg.text)}</span>
+    </div>`;
+  }
+  return `<div class="title-row"><h1>Manage foods</h1></div>
+  <p class="lead">Choose which foods Blake can pick on her shopping list. Hiding a food takes it off the list but keeps her lunch history.</p>
+  <section class="panel" style="display:flex;flex-direction:column;gap:14px">
+    <h2 style="font-size:26px">Add a food</h2>
+    <div class="row" style="align-items:flex-end">
+      <div style="display:flex;flex-direction:column;gap:6px;flex:1;min-width:200px"><label for="foodName" style="font-weight:800">Name</label><input id="foodName" class="name-in" maxlength="24" autocomplete="off" placeholder="e.g. Litchis" style="max-width:none"></div>
+      <div style="display:flex;flex-direction:column;gap:6px"><label for="foodGroup" style="font-weight:800">Food group</label><select id="foodGroup" class="name-in" style="max-width:240px">${GROUPS.map(g=>`<option value="${g.id}"${g.id===newGroup?' selected':''}>${g.name}</option>`).join('')}</select></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px"><span style="font-weight:800">Picture</span><div class="pics" role="group" aria-label="Picture">${PICS.map(e=>`<button data-act="pic" data-v="${e}" aria-pressed="${e===newPic}">${e}</button>`).join('')}</div></div>
+    <div class="row"><button class="btn go" data-act="food-add">Add food</button><span class="toast ${msg.bad?'bad':''}" id="toast">${esc(msg.text)}</span></div>
+  </section>
+  ${GROUPS.map(g=>{const hid=S.hidden||[]; return `<section class="group"><div class="group-head" style="background:${g.col}"><span class="gi" aria-hidden="true">${g.e}</span><div><h2>${g.name}</h2><p>Blake picks ${g.min===g.max?g.min:g.min+' to '+g.max} of these each week.</p></div><span class="need">${g.all.length} on the list</span></div>
+    <ul class="mlist">${g.every.map(it=>{const off=hid.includes(it.id); return `<li class="${off?'off':''}"><span class="fe" aria-hidden="true">${it.e}</span><span class="nm">${esc(it.name)}${it.custom?`<small>${it.by==='parent'?'added by you':'added by Blake'}</small>`:''}${off?'<small>hidden from shopping</small>':''}</span>
+      ${it.custom? `<button class="btn small red" data-act="food-del" data-id="${it.id}">Remove</button>` : off? `<button class="btn small go" data-act="food-show" data-id="${it.id}">Show again</button>` : `<button class="btn small" data-act="food-hide" data-id="${it.id}">Hide</button>`}</li>`;}).join('')}</ul></section>`;}).join('')}
+  <div class="row"><button class="btn go" data-go="">Done</button></div>`;
+}
+function dropFromPlans(id){ if(S.week){ S.week.items=S.week.items.filter(x=>x!==id); S.week.made=false; } Object.values(S.lunches).forEach(L=>{ if(!L.packed) L.items=L.items.filter(x=>x!==id); }); }
+function rerender(){ const y=window.scrollY; render(); window.scrollTo(0,y); }
 
 /* ---------- after render: boards + canvas ---------- */
 function afterRender(){
@@ -694,6 +763,19 @@ document.addEventListener('click', e=>{
       Object.values(S.lunches).forEach(L=>{ if(!L.packed) L.items=L.items.filter(x=>x!==id); });
       rebuildItems(); say(''); save(); const y=window.scrollY; render(); window.scrollTo(0,y); return;
     }
+    case 'gate': { const v=+(($('#gateIn')||{}).value||'').trim(); if(gateQ && v===gateQ.a*gateQ.b){ grownOK=true; say(''); } else { say('Not quite. Ask a grown-up.',true); gateQ=null; } rerender(); return; }
+    case 'pic': newPic=v; { const n=$('#foodName'), gsel=$('#foodGroup'); const nv=n?n.value:'', gv=gsel?gsel.value:newGroup; newGroup=gv; rerender(); const n2=$('#foodName'); if(n2) n2.value=nv; } return;
+    case 'food-add': {
+      const name=(($('#foodName')||{}).value||'').replace(/\s+/g,' ').trim().slice(0,24); const gid=($('#foodGroup')||{}).value||newGroup; newGroup=gid;
+      if(!name){ say('Type a name for the food first.',true); rerender(); return; }
+      const ex=G[gid].every.find(x=>x.name.toLowerCase()===name.toLowerCase());
+      if(ex){ S.hidden=(S.hidden||[]).filter(x=>x!==ex.id); say(name+' is already in '+G[gid].name+', and it is on the list.'); }
+      else { S.custom.push({id:'c'+Date.now().toString(36)+Math.floor(Math.random()*1e3), g:gid, name, e:newPic, by:'parent'}); say(name+' added to '+G[gid].name+'.'); }
+      newPic='✨'; rebuildItems(); save(); rerender(); return;
+    }
+    case 'food-hide': S.hidden=(S.hidden||[]).concat(id); dropFromPlans(id); rebuildItems(); save(); rerender(); return;
+    case 'food-show': S.hidden=(S.hidden||[]).filter(x=>x!==id); rebuildItems(); save(); rerender(); return;
+    case 'food-del': S.custom=S.custom.filter(c=>c.id!==id); dropFromPlans(id); rebuildItems(); save(); rerender(); return;
     case 'to-deco': shopStep='decorate'; sel=-1; say(''); pdfFallback=null; render(); window.scrollTo(0,0); return;
     case 'to-pick': shopStep='pick'; sel=-1; say(''); pdfFallback=null; render(); window.scrollTo(0,0); return;
     case 'make-pdf': makePdf(b); return;
@@ -723,8 +805,9 @@ function weekBalancedAfter(){ return weekBalanced(); }
 function addOther(gid){
   const inp=$('#otherIn'); const name=(inp?inp.value:'').replace(/\s+/g,' ').trim().slice(0,24); const g=G[gid];
   if(!name){ if(inp) inp.focus(); return; }
-  let it=g.all.find(x=>x.name.toLowerCase()===name.toLowerCase());
-  if(!it){ const c={id:'c'+Date.now().toString(36)+Math.floor(Math.random()*1e3), g:gid, name:name}; S.custom.push(c); rebuildItems(); it=ITEM[c.id]; }
+  let it=g.every.find(x=>x.name.toLowerCase()===name.toLowerCase());
+  if(it && (S.hidden||[]).includes(it.id)){ S.hidden=S.hidden.filter(x=>x!==it.id); rebuildItems(); }
+  if(!it){ const c={id:'c'+Date.now().toString(36)+Math.floor(Math.random()*1e3), g:gid, name:name, by:'blake'}; S.custom.push(c); rebuildItems(); it=ITEM[c.id]; }
   const w=S.week;
   if(!w.items.includes(it.id)){
     if(groupCount(gid)<g.max){ w.items.push(it.id); w.made=false; say(name+' is in the trolley.'); }
@@ -732,9 +815,11 @@ function addOther(gid){
   } else say(name+' is already in the trolley.');
   blip('pop'); otherOpen=null; save(); const y=window.scrollY; render(); window.scrollTo(0,y);
 }
-document.addEventListener('keydown', e=>{ if(e.key==='Enter' && e.target && e.target.id==='otherIn'){ e.preventDefault(); addOther(otherOpen); } if(e.key==='Escape' && otherOpen){ otherOpen=null; render(); } });
+document.addEventListener('keydown', e=>{ if(e.key==='Enter' && e.target && e.target.id==='gateIn'){ e.preventDefault(); const b=$('[data-act=gate]'); if(b) b.click(); return; }
+  if(e.key==='Enter' && e.target && e.target.id==='foodName'){ e.preventDefault(); const b=$('[data-act=food-add]'); if(b) b.click(); return; }
+  if(e.key==='Enter' && e.target && e.target.id==='otherIn'){ e.preventDefault(); addOther(otherOpen); } if(e.key==='Escape' && otherOpen){ otherOpen=null; render(); } });
 
-function onRoute(){ const h=(location.hash||'').replace('#',''); route=['box','shop','pack'].includes(h)?h:''; sel=-1; otherOpen=null; confirmReset=false; pdfFallback=null; say('');
+function onRoute(){ const h=(location.hash||'').replace('#',''); route=['box','shop','pack','foods'].includes(h)?h:''; sel=-1; otherOpen=null; confirmReset=false; pdfFallback=null; say('');
   if(route==='shop') shopStep = (S.week&&S.week.made)?'done':'pick'; if(route==='pack') packDay=nextSchoolDay(new Date());
   render(); window.scrollTo(0,0); }
 window.addEventListener('hashchange', onRoute);
