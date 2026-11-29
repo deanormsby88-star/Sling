@@ -13,7 +13,8 @@ Every "Book a call", "Ask for a quote" and "Email your CV" button opens an email
 
 ## Content to confirm before going live
 
-- Hero headline: "Great people. Great work. A fraction of the cost."
+- Hero headline: "Skilled professionals. Excellent work. A fraction of the cost."
+- About page: the "Why we started" text is a draft; edit it to match how Sling actually began.
 - Photos are Unsplash stock (see `site/images/CREDITS.md`): confirm each is under the free Unsplash License, and replace with real Sling people after a photo shoot. Add Martin's photo to the About page.
 - Service lists on the home page: confirm the roles Sling can actually staff today in finance, operations and customer experience.
 - Cost claim: the site says "typically 40–60% less than hiring the same role locally", marked indicative (Dean approved, Nov 2026). Check it against real quotes once pricing is set.
