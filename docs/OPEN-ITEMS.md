@@ -1,7 +1,7 @@
 # Open items
 
 The site is deliberately simple: five static HTML pages in `site/`, no build step, no forms.
-Every "Book a pilot call", "Email your CV" and "Make an introduction" button opens an email to the address below.
+Every "Book a call", "Ask for a quote" and "Email your CV" button opens an email to the address below.
 
 ## Placeholders to replace
 
@@ -13,10 +13,12 @@ Every "Book a pilot call", "Email your CV" and "Make an introduction" button ope
 
 ## Content to confirm before going live
 
-- Hero headline (using option 1 from the brief).
-- Systems list (Xero, Sage, QuickBooks, NetSuite, Excel), to confirm with Martin.
-- Statistics: BPESA (115,000 jobs, 76.5%) and Stats SA (33.6%, 8.5m, 47.4%) checked against the sources.
-- FAQ answers on `how-it-works.html` are drafts: notice period, IP ownership, free replacement, backup power and internet, and holiday cover must match what Sling actually offers.
+- Hero headline: "Excellent teams. A fraction of the cost."
+- Service lists on the home page: confirm the roles Sling can actually staff today in finance, operations and customer experience.
+- Cost claim: the site says "a fraction of the cost" with no number. Add a figure only once it is backed by real client pricing (no deck benchmarks).
+- "First shortlist within 30 days" in the FAQ is a target: confirm it.
+- Statistics: BPESA (115,000 jobs, 76.5%) checked against the source.
+- FAQ answers on `how-it-works.html` are drafts: free replacement, backup power and internet, data protection and the notice period must match what Sling actually offers.
 - Careers copy on pay and benefits.
 - Privacy notice needs a lawyer's review. Add a PAIA manual page when it is ready.
 
@@ -24,3 +26,4 @@ Every "Book a pilot call", "Email your CV" and "Make an introduction" button ope
 
 - Web forms, CV upload, CRM routing, analytics, calendar booking.
 - Services sub-pages, Security page, Terms, Cookies and PAIA pages.
+- The deck's pilot story and the supporters/introductions material were removed in Nov 2026 as investor content.

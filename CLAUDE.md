@@ -14,6 +14,7 @@ This repository is the marketing website for **Sling**, a South African company 
 ## Working agreement
 
 - **Keep it simple (Dean's decision, Nov 2026).** The site is a plain static marketing site in `site/`: HTML and CSS only, no framework, no build step, no web forms. Calls to action open an email (`mailto:`). The brief's Next.js stack, forms, CV upload and CRM routing are deferred.
+- **Client-facing positioning (Dean, Nov 2026).** The site sells outsourced, managed teams that deliver excellent quality at a fraction of the cost, across finance and accounting, operations and admin, and customer experience. It is not finance-only. Do not use the deck's pilot story ("one client, three to five roles, ninety days", Design/Build/Prove, "proof before promise") or the supporter, donation and unemployment material: that is investor content.
 - Keep `docs/OPEN-ITEMS.md` up to date with every placeholder you use and every decision Dean still needs to make.
 - Ask before adding a paid service, a new dependency over ~50 kB, or any third-party script.
 
