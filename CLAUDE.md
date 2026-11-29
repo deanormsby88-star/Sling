@@ -15,7 +15,7 @@ This repository is the marketing website for **Sling**, a South African company 
 
 - **Keep it simple (Dean's decision, Nov 2026).** The site is a plain static marketing site in `site/`: HTML and CSS only, no framework, no build step, no web forms. Calls to action open an email (`mailto:`). The brief's Next.js stack, forms, CV upload and CRM routing are deferred.
 - **Client-facing positioning (Dean, Nov 2026).** The site sells outsourced, managed teams that deliver excellent quality at a fraction of the cost, across finance, accounting and financial planning (including paraplanning), operations and admin, and customer experience. It is not finance-only. Do not name client countries or markets (no UK, US or Israel); the team's base in South Africa may be mentioned. Do not use the deck's pilot story ("one client, three to five roles, ninety days", Design/Build/Prove, "proof before promise") or the supporter, donation and unemployment material: that is investor content.
-- **Warm and human (Dean, Nov 2026).** The light theme is now the site default, with dark used only for closing call-to-action bands and the footer. Use photos of people working at computers or remotely, never generic boardroom or meeting shots (free Unsplash stock until there is a Sling photo shoot; credits in `site/images/CREDITS.md`). Copy is warm and conversational, written as "we" and "you". These override the brand book's dark-default and no-stock-photo rules below.
+- **Warm and human (Dean, Nov 2026).** The light theme is now the site default, with dark used only for closing call-to-action bands and the footer. Use photos of people working at computers at office desks, never generic boardroom or meeting shots and never home-working scenes (the site promises a secure office) (free Unsplash stock until there is a Sling photo shoot; credits in `site/images/CREDITS.md`). Copy is warm and conversational, written as "we" and "you". These override the brand book's dark-default and no-stock-photo rules below.
 - Keep `docs/OPEN-ITEMS.md` up to date with every placeholder you use and every decision Dean still needs to make.
 - Ask before adding a paid service, a new dependency over ~50 kB, or any third-party script.
 
@@ -27,7 +27,7 @@ This repository is the marketing website for **Sling**, a South African company 
 - Logos come from `assets/logos/*.svg` only. Never retype the wordmark in a font, recolour the dot, or place the logo on cyan.
 - Headings use Poppins (`--font-display`) and text uses Lato (`--font-body`), both from Google Fonts with `display=swap`.
 - No drop shadows, gradients, emoji, stock photos or icon-on-every-card layouts.
-- Every external statistic shows its source and date. Savings figures are "indicative" ranges.
+- Every external statistic shows its source and date. Savings figures are "indicative" ranges; the approved range is 40–60% less than hiring locally.
 - Copy is en-GB, plain and specific, with no exclamation marks or hype words.
 - Do not name clients or competitors anywhere on the site.
 

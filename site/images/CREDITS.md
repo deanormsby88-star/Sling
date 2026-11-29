@@ -11,6 +11,6 @@ Replace them with real Sling team photos once a shoot is done.
 | service-finance.webp | photo-1580894908361-967195033215 |
 | service-operations.webp | photo-1629904853716-f0bc54eea481 |
 | service-cx.webp | photo-1525182008055-f88b95ff7980 |
-| how-video-call.webp | photo-1612831455359-970e23a1e4e9 |
-| about-remote.webp | photo-1611095973763-414019e72400 |
-| careers-laptop.webp | photo-1573166953836-06864dc70a21 |
+| how-office.webp | photo-1551434678-e076c223a692 |
+| about-office.webp | photo-1590650516494-0c8e4a4dd67e |
+| careers-office.webp | photo-1573164574001-518958d9baa2 |
