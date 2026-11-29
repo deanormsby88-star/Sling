@@ -13,7 +13,8 @@ Every "Book a call", "Ask for a quote" and "Email your CV" button opens an email
 
 ## Content to confirm before going live
 
-- Hero headline: "Excellent teams. A fraction of the cost."
+- Hero headline: "Great people. Great work. A fraction of the cost."
+- Photos are Unsplash stock (see `site/images/CREDITS.md`): confirm each is under the free Unsplash License, and replace with real Sling people after a photo shoot. Add Martin's photo to the About page.
 - Service lists on the home page: confirm the roles Sling can actually staff today in finance, operations and customer experience.
 - Cost claim: the site says "a fraction of the cost" with no number. Add a figure only once it is backed by real client pricing (no deck benchmarks).
 - "First shortlist within 30 days" in the FAQ is a target: confirm it.

@@ -97,3 +97,42 @@ h1, h2, h3, p { margin: 0; }
 
 /* Any subtree switched to the light theme gets its own ground */
 main[data-theme="light"] { background: var(--surface); color: var(--ink-body); }
+
+/* ---------- Warmer, lighter look (Nov 2026) ---------- */
+body { background: var(--surface); }
+.section + .section { border-top: 0; }
+.section--alt { background: var(--surface-raised); }
+.band-dark { background: var(--surface); }
+
+/* Photos */
+.photo { width: 100%; height: auto; border-radius: var(--radius-md); object-fit: cover; background: var(--surface-alt); }
+.photo-credit { margin-top: var(--space-2); color: var(--ink-muted); }
+
+/* Hero with photo */
+.hero--photo .container { grid-template-columns: 6fr 6fr; }
+.hero__media { position: relative; }
+.hero__dots { position: absolute; left: calc(-1 * var(--space-6)); bottom: calc(-1 * var(--space-6)); width: 160px; }
+.hero__dots circle { fill: var(--accent); }
+@media (max-width: 860px) { .hero__dots { display: none; } }
+
+/* Text beside a photo */
+.media-split { display: grid; grid-template-columns: 5fr 7fr; gap: var(--space-16); align-items: center; }
+.media-split--reverse { grid-template-columns: 7fr 5fr; }
+.media-split--reverse .media-split__media { order: 2; }
+.media-split__text { display: flex; flex-direction: column; gap: var(--space-4); }
+.media-split__text .sl-eyebrow { margin-bottom: calc(-1 * var(--space-1)); }
+@media (max-width: 860px) {
+  .media-split, .media-split--reverse { grid-template-columns: 1fr; gap: var(--space-8); }
+  .media-split--reverse .media-split__media { order: 0; }
+}
+
+/* Cards with a photo on top */
+.sl-card--photo { padding: 0; overflow: hidden; }
+.sl-card--photo .photo { border-radius: 0; aspect-ratio: 16 / 10; }
+.sl-card--photo .sl-card__inner { padding: var(--space-6) var(--space-8) var(--space-8); display: flex; flex-direction: column; gap: var(--space-3); }
+
+/* A pulled-out line */
+.pull { font-family: var(--font-display); color: var(--ink); max-width: 30ch; }
+.pull::before { content: ""; display: block; width: var(--space-12); height: 3px; background: var(--accent); margin-bottom: var(--space-4); }
+/* Any themed subtree resets its own text colour */
+[data-theme] { color: var(--ink-body); }
