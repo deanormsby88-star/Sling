@@ -28,10 +28,9 @@ Every "Book a call", "Ask for a quote" and "Email your CV" button opens an email
 
 ## From Dean's copy-deck edits (Dec 2026)
 
+Decided: teams work from the Sling office (no remote wording); enquiries are answered within one to three working days; training and quality assurance are the client's responsibility, with Sling's support.
+
 - Home, "Why South Africa": the claim that South African English is "rated in the top 10 most easy to understand English globally" needs a named source and date before launch (brand rule: every external statistic shows its source).
-- "Remote desk" and "remote workers" now appear alongside the promise that teams work from a secure office, never from home. Decide which message is right and align the wording.
-- Response time: the home page now says "within one to three working days", but How it works still says "within one working day". Pick one.
-- How it works: training and quality management moved to the client's list, but the FAQ still says Sling reviews quality weekly and that an account manager is accountable for delivery. Align the FAQ.
 
 ## Ideas from the competitor review (Nov 2026)
 
