@@ -1,6 +1,6 @@
 # Sling website: project rules
 
-This repository is the marketing website for **Sling**, a South African company that builds dedicated, managed teams of skilled professionals (finance and accounting first) for UK, US and Israeli firms. Brand line: "Small stone. Giant impact."
+This repository is the marketing website for **Sling**, a South African company that builds dedicated, managed teams of skilled professionals (finance and accounting first) for UK, US and Israeli firms. The old brand line "Small stone. Giant impact." must not appear anywhere on the site (Dean, Dec 2026).
 
 ## Read first, in this order
 
