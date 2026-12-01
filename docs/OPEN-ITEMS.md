@@ -30,7 +30,7 @@ Every "Book a call", "Ask for a quote" and "Email your CV" button opens an email
 
 Decided: teams work from the Sling office (no remote wording); enquiries are answered within one to three working days; training and quality assurance are the client's responsibility, with Sling's support.
 
-- Home, "Why South Africa": the claim that South African English is "rated in the top 10 most easy to understand English globally" needs a named source and date before launch (brand rule: every external statistic shows its source).
+- Home, "Why South Africa": the English claim now reads "first in Africa for English proficiency (EF English Proficiency Index, 2026)". Re-check it when EF publishes its next index each November.
 
 ## Ideas from the competitor review (Nov 2026)
 
