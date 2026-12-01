@@ -26,6 +26,13 @@ Every "Book a call", "Ask for a quote" and "Email your CV" button opens an email
 - Careers copy on pay and benefits.
 - Privacy notice needs a lawyer's review. Add a PAIA manual page when it is ready.
 
+## From Dean's copy-deck edits (Dec 2026)
+
+- Home, "Why South Africa": the claim that South African English is "rated in the top 10 most easy to understand English globally" needs a named source and date before launch (brand rule: every external statistic shows its source).
+- "Remote desk" and "remote workers" now appear alongside the promise that teams work from a secure office, never from home. Decide which message is right and align the wording.
+- Response time: the home page now says "within one to three working days", but How it works still says "within one working day". Pick one.
+- How it works: training and quality management moved to the client's list, but the FAQ still says Sling reviews quality weekly and that an account manager is accountable for delivery. Align the FAQ.
+
 ## Ideas from the competitor review (Nov 2026)
 
 - Show a phone or WhatsApp number next to the email address once there is one.
