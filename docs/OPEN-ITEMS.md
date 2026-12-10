@@ -3,6 +3,10 @@
 The site is deliberately simple: five static HTML pages in `site/`, no build step, no forms.
 Every "Book a call", "Ask for a quote" and "Email your CV" button opens an email to the address below.
 
+## Decided
+
+- Domain: www.slingtalent.com (Dean, Dec 2026). Staff email addresses use @slingtalent.com.
+
 ## Placeholders to replace
 
 - **Email address:** `hello@example.com` appears in every page. Find and replace it across `site/*.html` once the address exists.
