@@ -138,3 +138,5 @@ body { background: var(--surface); }
 [data-theme] { color: var(--ink-body); }
 .nowrap { white-space: nowrap; }
 .sl-card__body p + p { margin-top: var(--space-3); }
+/* Leadership headshots: square with soft corners (circles are reserved for the logo dot) */
+.headshot { width: 128px; height: 128px; object-fit: cover; border-radius: var(--radius-md); margin-bottom: var(--space-2); background: var(--surface-alt); }
