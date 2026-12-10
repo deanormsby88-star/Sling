@@ -137,3 +137,4 @@ body { background: var(--surface); }
 /* Any themed subtree resets its own text colour */
 [data-theme] { color: var(--ink-body); }
 .nowrap { white-space: nowrap; }
+.sl-card__body p + p { margin-top: var(--space-3); }

@@ -8,7 +8,7 @@ Every "Book a call", "Ask for a quote" and "Email your CV" button opens an email
 - **Email address:** `hello@example.com` appears in every page. Find and replace it across `site/*.html` once the address exists.
 - **Company details:** footer line and privacy notice ("[Registered company name]", registration number, address).
 - **Information Officer** name in `site/privacy.html`.
-- **Executive team biographies and photos** for Martin Smookler (Founder) and Dean Ormsby (Chief Operating Officer) on `site/about.html`.
+- **Executive team photos** for Martin Smookler and Dean Ormsby on `site/about.html`. Bios were added in Dec 2026 from their LinkedIn profiles and approved by Dean.
 - **Brand name:** "Sling" is written into the pages. If the name changes after the trademark check, find and replace it.
 
 ## Content to confirm before going live
