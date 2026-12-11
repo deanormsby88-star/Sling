@@ -9,7 +9,7 @@ Every "Book a call", "Ask for a quote" and "Email your CV" button opens an email
 
 ## Placeholders to replace
 
-- **Email address:** `hello@example.com` appears in every page. Find and replace it across `site/*.html` once the address exists.
+- **Email address:** all calls to action, the footer, careers applications and the privacy notice use dean@slingtalent.com (Dean, Dec 2026).
 - **Company details:** footer line and privacy notice ("[Registered company name]", registration number, address).
 - **Information Officer** name in `site/privacy.html`.
 - **Brand name:** "Sling" is written into the pages. If the name changes after the trademark check, find and replace it.
@@ -27,7 +27,7 @@ Every "Book a call", "Ask for a quote" and "Email your CV" button opens an email
 - "Security and data" section on the home page: secure office (never home working), controlled entry, clear-desk policy, managed devices, POPIA and GDPR compliance, a data processing agreement with every client, backup power and internet. Every one of these must be true at launch. Add certifications (for example ISO 27001) only once they are held.
 - FAQ answers on `how-it-works.html` are drafts: free replacement, backup power and internet, data protection and the notice period must match what Sling actually offers.
 - Careers copy on pay and benefits.
-- Privacy notice needs a lawyer's review. Add a PAIA manual page when it is ready.
+- Privacy notice needs a lawyer's review. The on-page "Draft: legal review required" notice was removed at Dean's request (Dec 2026), so the review is tracked here only. Add a PAIA manual page when it is ready.
 
 ## From Dean's copy-deck edits (Dec 2026)
 
