@@ -38,7 +38,7 @@ NEGATIVE = re.compile(
     r"\bfall|\bdrop|crash|slump|\bdown\b|weak|delay|congest|shortage|restrict|red flag|\bfad\b|"
     r"lower than|slow|criticis|controvers|negative|problem|concern|dried out|mixed|clearance|matur|fading|\bfade|"
     r"peaked|no spike|no new|no fresh|no separate|quiet|flat\b|stall|cool(ing|ed)|saturat|discount|markdown|"
-    r"too close|too late|uncertain|unclear|not found|unknown|\bno \d{4}\b|moving (away )?from|shift(ing|s)? away|moved on|has moved to|not spik|not yet out|is due|due mid|safety gate|flagged|boron|dehp|\blimit\b|rather than|already on|toddler",
+    r"too close|too late|uncertain|unclear|not found|unknown|\bno \d{4}\b|moving (away )?from|shift(ing|s)? away|moved on|has moved to|not spik|not yet out|is due|due mid|safety gate|flagged|boron|dehp|\blimit\b|rather than|already on|toddler|no move|next check|expected mid|search data",
     re.I,
 )
 SENSITIVE = re.compile(
@@ -51,7 +51,7 @@ SENSITIVE = re.compile(
 LICENSED = re.compile(
     r"barbie|care bears|disney|marvel|avengers|pok[eé]mon|bluey|stitch|minecraft|roblox|k-?pop|demon hunters|"
     r"mrbeast|labubu|pop mart|sanrio|hello kitty|paw patrol|peppa|frozen|star wars|harry potter|sonic|mario|"
-    r"nintendo|beyblade|hot wheels|squishmallow|toy story|spider-?man|batman|gabby|cocomelon|sesame|fortnite",
+    r"nintendo|tamagotchi|bandai|beyblade|hot wheels|squishmallow|toy story|spider-?man|batman|gabby|cocomelon|sesame|fortnite",
     re.I,
 )
 
