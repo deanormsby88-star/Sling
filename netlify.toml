@@ -1,15 +1,8 @@
-# Netlify settings for the Sling website (www.slingtalent.com).
+# Netlify settings for the Sling website (slingtalent.com).
 # The site is plain HTML and CSS in site/, so there is no build step.
 [build]
   publish = "site"
   command = ""
-
-# Redirect the bare domain to www (Netlify's recommended primary domain).
-[[redirects]]
-  from = "https://slingtalent.com/*"
-  to = "https://www.slingtalent.com/:splat"
-  status = 301
-  force = true
 
 [[headers]]
   for = "/*"

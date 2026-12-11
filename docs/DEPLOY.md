@@ -1,4 +1,4 @@
-# Publishing the Sling website to www.slingtalent.com
+# Publishing the Sling website to slingtalent.com
 
 The site is plain HTML and CSS in `site/`. It is hosted free on **Netlify**, which publishes straight from this GitHub repository and adds HTTPS automatically. The domain stays registered at **GoDaddy**; we only point it at Netlify.
 
@@ -19,8 +19,8 @@ The slingtalent.com email addresses depend on DNS records at GoDaddy. In GoDaddy
 
 ## 3. Connect the domain in Netlify
 
-1. In the site, go to **Domain management → Add a domain** and enter `www.slingtalent.com`.
-2. Netlify adds `slingtalent.com` as well. Leave **www.slingtalent.com as the primary domain** (Netlify recommends www when DNS is held elsewhere).
+1. Add `slingtalent.com` to the project in Netlify if it isn't already connected.
+2. Keep `slingtalent.com` as the primary domain. Netlify redirects `www.slingtalent.com` to the primary domain automatically. Do not add a separate redirect between the two hostnames in the repository; it can conflict with Netlify's redirect and cause a loop.
 3. Netlify will show the DNS records it needs. They should match step 4.
 
 ## 4. Point GoDaddy at Netlify
@@ -43,8 +43,8 @@ DNS changes usually take effect within an hour or two (up to 48 hours). When Net
 
 ## 6. Check
 
-- https://www.slingtalent.com loads the site with a padlock.
-- https://slingtalent.com redirects to www.
+- https://slingtalent.com opens over HTTPS.
+- https://www.slingtalent.com redirects to https://slingtalent.com. Check an inner page as well to make sure its path is preserved.
 - Send a test email to and from a slingtalent.com address to confirm email still works.
 
 ## After launch
