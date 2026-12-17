@@ -1,0 +1,172 @@
+{
+ "headline": "Sample report for a layout check. Not real data.",
+ "trends": [
+  {
+   "name": "Portable and neck fans",
+   "aliases": [],
+   "category": "Home",
+   "hero_products": [
+    "Bladeless neck fan",
+    "Clip-on stroller fan"
+   ],
+   "ip_status": "generic",
+   "scores": {
+    "velocity": 5,
+    "cross_platform": 5,
+    "bogo_fit": 4,
+    "margin": 4,
+    "sa_gap": 3,
+    "shippability": 4,
+    "longevity": 4
+   },
+   "evidence": [
+    {
+     "source": "Sample source",
+     "finding": "Sample finding with a number (layout check only)",
+     "url": ""
+    }
+   ],
+   "why_now": "Sample text for a layout check; not real data.",
+   "bogo_angle": "One for home, one for the office.",
+   "price_note": "Factory R18; Temu SA R89; suggested BOGO price R249 for two.",
+   "sourcing_route": "generic: many 1688 factories, MOQ 100",
+   "season_note": "SA summer Oct-Feb",
+   "weeks_to_season": 0,
+   "next_step": "Order samples",
+   "tiktok_change": "n/a",
+   "amazon_change": "n/a",
+   "temu_shein_status": "n/a",
+   "sa_retail_status": "n/a",
+   "safety_or_compliance_issue": false,
+   "only_dupes_sourceable": false,
+   "seen_today": true
+  },
+  {
+   "name": "Heatless hair tools",
+   "aliases": [],
+   "category": "Beauty",
+   "hero_products": [
+    "Satin heatless curling rod"
+   ],
+   "ip_status": "generic",
+   "scores": {
+    "velocity": 3,
+    "cross_platform": 4,
+    "bogo_fit": 5,
+    "margin": 5,
+    "sa_gap": 3,
+    "shippability": 5,
+    "longevity": 3
+   },
+   "evidence": [
+    {
+     "source": "Sample source",
+     "finding": "Sample finding with a number (layout check only)",
+     "url": ""
+    }
+   ],
+   "why_now": "Sample text for a layout check; not real data.",
+   "bogo_angle": "One for home, one for the office.",
+   "price_note": "Factory R18; Temu SA R89; suggested BOGO price R249 for two.",
+   "sourcing_route": "generic: many 1688 factories, MOQ 100",
+   "season_note": "SA summer Oct-Feb",
+   "weeks_to_season": 0,
+   "next_step": "Order samples",
+   "tiktok_change": "n/a",
+   "amazon_change": "n/a",
+   "temu_shein_status": "n/a",
+   "sa_retail_status": "n/a",
+   "safety_or_compliance_issue": false,
+   "only_dupes_sourceable": false,
+   "seen_today": true
+  },
+  {
+   "name": "Insulated tumblers and bottles",
+   "aliases": [],
+   "category": "Home",
+   "hero_products": [
+    "40oz handled tumbler"
+   ],
+   "ip_status": "dupe",
+   "scores": {
+    "velocity": 2,
+    "cross_platform": 3,
+    "bogo_fit": 3,
+    "margin": 3,
+    "sa_gap": 1,
+    "shippability": 2,
+    "longevity": 3
+   },
+   "evidence": [
+    {
+     "source": "Sample source",
+     "finding": "Sample finding with a number (layout check only)",
+     "url": ""
+    }
+   ],
+   "why_now": "Sample text for a layout check; not real data.",
+   "bogo_angle": "One for home, one for the office.",
+   "price_note": "Factory R18; Temu SA R89; suggested BOGO price R249 for two.",
+   "sourcing_route": "generic: many 1688 factories, MOQ 100",
+   "season_note": "SA summer Oct-Feb",
+   "weeks_to_season": -1,
+   "next_step": "Order samples",
+   "tiktok_change": "n/a",
+   "amazon_change": "n/a",
+   "temu_shein_status": "n/a",
+   "sa_retail_status": "n/a",
+   "safety_or_compliance_issue": false,
+   "only_dupes_sourceable": false,
+   "seen_today": true
+  },
+  {
+   "name": "Mini massagers and self-care tools",
+   "aliases": [],
+   "category": "Beauty",
+   "hero_products": [
+    "Mini massage gun"
+   ],
+   "ip_status": "generic",
+   "scores": {
+    "velocity": 3,
+    "cross_platform": 3,
+    "bogo_fit": 4,
+    "margin": 3,
+    "sa_gap": 3,
+    "shippability": 4,
+    "longevity": 4
+   },
+   "evidence": [
+    {
+     "source": "Sample source",
+     "finding": "Sample finding with a number (layout check only)",
+     "url": ""
+    }
+   ],
+   "why_now": "Sample text for a layout check; not real data.",
+   "bogo_angle": "One for home, one for the office.",
+   "price_note": "Factory R18; Temu SA R89; suggested BOGO price R249 for two.",
+   "sourcing_route": "generic: many 1688 factories, MOQ 100",
+   "season_note": "SA summer Oct-Feb",
+   "weeks_to_season": 22,
+   "next_step": "Order samples",
+   "tiktok_change": "n/a",
+   "amazon_change": "n/a",
+   "temu_shein_status": "n/a",
+   "sa_retail_status": "n/a",
+   "safety_or_compliance_issue": false,
+   "only_dupes_sourceable": false,
+   "seen_today": true
+  }
+ ],
+ "dropshipper_picks": [
+  "Sample pick (layout check)"
+ ],
+ "sa_market_pulse": [
+  "Sample pulse item"
+ ],
+ "risk_alerts": [],
+ "data_gaps": [
+  "Sample gap"
+ ]
+}
