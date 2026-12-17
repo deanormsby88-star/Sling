@@ -21,11 +21,11 @@ mkdir -p out
 
 The code runs on Python 3.10 or later. Always call it as `python`: a bare `pip` can belong to a different Python.
 
-Read the report page with the Artifact tool (`action: "read"`, `url` above). The result normally names the local
-file that holds the full page: copy it to `out/previous.html`. If it names no file and gives the page inline instead,
-write the `<script type="application/json" id="trendspotter-state">...</script>` block to `out/previous.html`,
-copied character for character; nothing else from the page is needed. Either way, check the history block arrived, because without it the history
-resets:
+Read the report page with the Artifact tool: `action: "read"`, the `url` above, `path: "index.html"` and
+`out_dir` set to your scratchpad. That saves the full page to a local file and names it: copy that file to
+`out/previous.html`. If it names no file, read again without `path` and write the
+`<script type="application/json" id="trendspotter-state">...</script>` block to `out/previous.html`, character for
+character. Check the history block arrived, because without it the history resets:
 
 ```bash
 grep -c 'id="trendspotter-state"' out/previous.html   # must print 1

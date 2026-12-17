@@ -19,8 +19,9 @@ python -m pip install -q -r requirements.txt   # python -m pip, so packages go t
 mkdir -p out
 ```
 
-Read the report page with the Artifact tool (`action: "read"`, `url` above). The result normally names the local
-file that holds the full page: copy it to `out/previous.html`. If it gives the page inline instead, write the
+Read the report page with the Artifact tool: `action: "read"`, the `url` above, `path: "index.html"` and
+`out_dir` set to your scratchpad. That saves the full page to a local file and names it: copy that file to
+`out/previous.html`. If it names no file, read again without `path` and write the
 `<script type="application/json" id="trendspotter-state">...</script>` block to `out/previous.html`, character for
 character. Check the history block arrived, because without it the history resets:
 
@@ -41,6 +42,12 @@ automated page reads (Amazon, Temu, Shein, TikTok, AliExpress, Takealot). If a s
 results for it and record the gap in `data_gaps`. Network access is unrestricted, so a failed read means the site
 refused an automated reader; do not suggest changing settings. Aim for about 35 to 50 searches plus page reads.
 Spend the effort where it changes a decision: confirm promising products on more platforms and pin down prices.
+Minimum depth, every week:
+- At least 6 new candidates beyond the watchlist, from TikTok, dropshipper lists and the best-seller pages.
+- For every trend at ACT or PREPARE, a factory price (Alibaba, 1688 or AliExpress) and at least one SA price
+  (Temu SA, Shein SA, Takealot or PriceCheck), so the margin score rests on numbers. Say "not found" only after trying.
+- Where Amazon's own pages fail, search for third-party copies of its lists (e.g. "Amazon movers and shakers home
+  kitchen this week") rather than leaving Amazon empty.
 
 What Dean needs to know:
 
