@@ -38,7 +38,7 @@ NEGATIVE = re.compile(
     r"\bfall|\bdrop|crash|slump|\bdown\b|weak|delay|congest|shortage|restrict|red flag|\bfad\b|"
     r"lower than|slow|criticis|controvers|negative|problem|concern|dried out|mixed|clearance|matur|fading|\bfade|"
     r"peaked|no spike|no new|no fresh|no separate|quiet|flat\b|stall|cool(ing|ed)|saturat|discount|markdown|"
-    r"too close|too late|uncertain|unclear|not found|unknown|\bno \d{4}\b|moving (away )?from|shift(ing|s)? away|moved on|has moved to|not spik|not yet out|is due|due mid|safety gate|flagged|boron|dehp|\blimit\b|rather than|already on|toddler|no move|next check|expected mid|search data|generic version|price gap|low-cost|\broute\b|original.design|\bugly|last week|still mostly|preschool|under usd|unbranded|\bcop(y|ies)\b|no dated|news this week|the opening|low-priced",
+    r"too close|too late|uncertain|unclear|not found|unknown|\bno \d{4}\b|moving (away )?from|shift(ing|s)? away|moved on|has moved to|not spik|not yet out|is due|due mid|safety gate|flagged|boron|dehp|\blimit\b|rather than|already on|toddler|no move|next check|expected mid|search data|generic version|price gap|low-cost|\broute\b|original.design|\bugly|last week|still mostly|preschool|under usd|unbranded|\bcop(y|ies)\b|no dated|news this week|the opening|low-priced|most of it|no restock|still mainly|this week|evidence is|brand-led",
     re.I,
 )
 SENSITIVE = re.compile(
@@ -180,7 +180,9 @@ def html(report: Report, today: date, client_name: str, client_logo: str | None,
 
 
     def card(t: Trend, v: int, name: str, cls: str) -> str:
-        ev = [e for e in t.evidence if _ok(e.finding) and _ok(e.source)][:3]
+        seen: set[str] = set()
+        ev = [e for e in t.evidence if _ok(e.finding) and _ok(e.source)
+              and not (e.finding in seen or seen.add(e.finding))][:3]
         ev_html = "".join(f"<li><b>{escape(e.source)}:</b> {escape(e.finding)}</li>" for e in ev)
         why, fit = _clean(t.why_now), _clean(t.age_fit_note)
         if fit and why and fit.split()[:2] == why.split()[:2]:
